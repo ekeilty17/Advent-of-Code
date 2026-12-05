@@ -12,7 +12,6 @@ def press_button(button: str, value: int, max_display_length: int) -> int:
     return value if len(str(new_value)) > max_display_length else new_value
 
 def solution(buttons: str, initial_display_value: int, max_display_length: int) -> int:
-    
     reachable_values = set([initial_display_value])
     new_values =  set([initial_display_value])
     while new_values:
