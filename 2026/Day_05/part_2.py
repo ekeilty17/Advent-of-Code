@@ -11,8 +11,8 @@ def press_button(button: str, value: int, max_display_length: int) -> int:
     new_value = press_button_part_1(button, value)
     return value if len(str(new_value)) > max_display_length else new_value
 
-def bfs_plus_pruning(buttons: str, initial_display_value: int, max_display_length: int) -> Set[int]:
-
+def solution(buttons: str, initial_display_value: int, max_display_length: int) -> int:
+    
     reachable_values = set([initial_display_value])
     new_values =  set([initial_display_value])
     while new_values:
@@ -21,9 +21,6 @@ def bfs_plus_pruning(buttons: str, initial_display_value: int, max_display_lengt
         reachable_values.update(updated_values)
 
     return sum(reachable_values)
-
-def solution(buttons: str, initial_display_value: int, max_display_length: int) -> int:
-    return bfs_plus_pruning(buttons, initial_display_value, max_display_length)
 
 def main():
     initial_display_value = 0

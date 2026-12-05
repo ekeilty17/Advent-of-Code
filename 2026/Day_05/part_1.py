@@ -38,8 +38,7 @@ def press_all_buttons(buttons: Set[str], values: Set[int], press_button_func: Ca
             updated_values.add( press_button_func(button, value) )
     return updated_values
 
-def bfs_plus_pruning(buttons: Set[str], initial_display_value: int, max_button_presses: int) -> Set[int]:
-
+def solution(buttons: Set[str], initial_display_value: int, max_button_presses: int) -> int:
     reachable_values = set([initial_display_value])
     new_values = set([initial_display_value])
     for _ in range(max_button_presses):
@@ -48,9 +47,6 @@ def bfs_plus_pruning(buttons: Set[str], initial_display_value: int, max_button_p
         reachable_values.update(updated_values)
     
     return sum(reachable_values)
-
-def solution(buttons: Set[str], initial_display_value: int, max_button_presses: int) -> int:
-    return bfs_plus_pruning(buttons, initial_display_value, max_button_presses)
 
 def main():
     initial_display_value = 0
