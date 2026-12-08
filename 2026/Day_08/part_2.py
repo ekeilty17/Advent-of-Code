@@ -42,15 +42,14 @@ def solution(seed: str, password_start: int, password_length: int, password_star
     return password
 
 def main():
-    password_start_adjustment = 0 #100000000000000
+    password_start_adjustment = 100000000000000
 
     example_seed, example_password_start, example_password_length = load_input(Path(f"Day_{DAY:02d}/{EXAMPLE_INPUT_FILE_NAME}"))
-    example_password_start, example_password_length = 16, 8
     expected_answer = "edebcaac"
     test(expected_answer, solution, example_seed, example_password_start, example_password_length, password_start_adjustment)
 
     seed, password_start, password_length = load_input(Path(f"Day_{DAY:02d}/{INPUT_FILE_NAME}"))
-    # solve(solution, seed, password_start, password_length, password_start_adjustment)
+    solve(solution, seed, password_start, password_length, password_start_adjustment)
 
 if __name__ == "__main__":
     main()
