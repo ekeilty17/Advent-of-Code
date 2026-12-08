@@ -144,14 +144,7 @@ def triangulate(adj: Dict[int, Set[int]], known_coordinates: Dict[int, Coordinat
     #         grid[coord] = str(light)
     # display_np_str(grid)
 
-    possible_coordinates = set.intersection(*known_coordinate_circles.values())
-
-    if len(possible_coordinates) == 0:
-        raise Exception("Given coordinates are not consistent")
-    if len(possible_coordinates) > 1:
-        raise Exception("More than one possible coordinate, need more information")
-
-    return possible_coordinates.pop()
+    return set.intersection(*known_coordinate_circles.values())
 
 
 def solution(instruction_manual: Dict[int, Set[int]], known_coordinates: Dict[int, Coordinate], target_light: int) -> Coordinate:
@@ -164,7 +157,15 @@ def solution(instruction_manual: Dict[int, Set[int]], known_coordinates: Dict[in
     corners = set([light for light, degree in degrees.items() if degree == 2])
 
     corner_coordinates = compute_corner_coordinates(adj, known_coordinates, corners)
-    target_coordinate = triangulate(adj, corner_coordinates, target_light)
+    possible_coordinates = triangulate(adj, corner_coordinates, target_light)
+
+    if len(possible_coordinates) == 0:
+        raise Exception("Given coordinates are not consistent")
+    if len(possible_coordinates) > 1:
+        raise Exception("More than one possible coordinate, need more information")
+
+    target_coordinate = possible_coordinates.pop()
+
     return target_coordinate
 
 def main():

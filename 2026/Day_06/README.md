@@ -124,3 +124,9 @@ Note that this does not give a unique coordinate if you apply the same trick to 
 ```
 
 The `x` cells are where two of the "circles" overlap. The `X` are where all "circles" overlap. However, this can't happen for the corners because they lie at right angles with each other.
+
+## Part 2 - Alternative Solution
+
+A much easier solution to implement is to use a Monte Carlo approach. While the target light is ambiguous to triangulate, not all lights on the grid are. So we can pick points at random and attempt to triangulate them. If we find a new coordinate, we add it to the list of known coordinates and then again try to triangulate the target coordinate.
+
+Running this method a couple of times, it only takes 1 or 2 more coordinates until we can determine the target coordinate. While there are probably pathological examples, in practice this is a very efficient algorithm. This is implemented in `part_2_alt.py`.
