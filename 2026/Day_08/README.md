@@ -101,10 +101,10 @@ O(password_start + password_length)
 
 #### Part 2
 
-`k' = O(inverse_triangular_number(k)) = O(sqrt(k))`, and we effectively stop once `k' = 1`. Thus, this will take `log k` iterations.
+`k' = O(inverse_triangular_number(k)) = O(sqrt(k))`, and we effectively stop once `k' = 1`. Thus, this will take `log log k` iterations.
 
 ```
-O(password_length * log(password_start))
+O(password_length * log log(password_start))
 ```
 
 Since `password_start` is huge and `password_length` is small in part 2, this is a very effective algorithm.
