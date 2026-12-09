@@ -1,11 +1,14 @@
 from pathlib import Path
-from typing import List, Set, Dict
+from typing import List, Set, Dict, Tuple, TypeAlias
 import numpy as np
 import numpy.typing as npt
 
 from Day_07.const import DAY, EXAMPLE_INPUT_FILE_NAME, INPUT_FILE_NAME
 from Day_07.load_input import load_input, Instruction
+from Day_07.part_1 import Coordinate
 from utils.solve import test, solve
+
+OneHotVector: TypeAlias = npt.NDArray[np.int_]
 
 def get_all_locations(instructions: List[Instruction]) -> Set[str]:
     locations = set()
@@ -20,14 +23,14 @@ def get_all_locations(instructions: List[Instruction]) -> Set[str]:
 
     return locations
 
-def get_one_hot_encoding(variables: List[str]) -> Dict[str, npt.NDArray[np.int_]]:
+def get_one_hot_encoding(variables: List[str]) -> Dict[str, OneHotVector]:
     I = np.eye(len(variables), dtype=int)
     return {variable: I[i, :] for i, variable in enumerate(variables)}
 
 def get_one_hot_index(one_hot_vector) -> int:
     return np.where(one_hot_vector == 1)[0][0]
 
-def build_matrix_system(instructions: List[Instruction], one_hot_encoding_map):
+def build_matrix_system(instructions: List[Instruction], one_hot_encoding_map:  Dict[str, OneHotVector]) -> Tuple[npt.NDArray[np.float64], npt.NDArray[np.float64], npt.NDArray[np.float64]]:
     """
     Converts instructions into matrix equations, M * v = b
     and we separate out the x coordinate form the y coordinate and solve separately
@@ -79,7 +82,7 @@ def build_matrix_system(instructions: List[Instruction], one_hot_encoding_map):
 
     return M, bx, by
 
-def solution(instructions: List[Instruction], target_location: str) -> int:
+def solution(instructions: List[Instruction], target_location: str) -> Coordinate:
     all_locations = get_all_locations(instructions)
     one_hot_encoding_map = get_one_hot_encoding(all_locations)
 
